@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Adaptive Study Timer & Planner</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div id="live-clock" class="live-clock"></div>
+      <div class="top-bar-btns">
+        <button id="theme-toggle" title="Switch theme" aria-label="Switch theme">🌙</button>
+        <button id="settings-btn" title="Settings" aria-label="Settings">⚙️</button>
+        <button id="subjects-btn" title="Subjects" aria-label="Subjects">📚</button>
+      </div>
+    </div>
+
+    <h1>🧭 Adaptive Study Timer & Planner</h1>
+
+    <div id="featured-quote" class="featured-quote">
+      "Work so hard that everyone's biggest flex is that they used to know YOU"
+    </div>
+
+    <div id="motivation" class="motivation"></div>
+    <div id="app"></div>
+
+    <!-- Popup -->
+    <div id="popup" class="popup hidden">
+      <div class="popup-content">
+        <p id="popup-text"></p>
+        <button id="popup-close">OK</button>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Settings</h2>
+        <label>Question timer (sec): <input type="number" id="question-timer-set" min="60" max="300" value="120"></label>
+        <label>Error Analysis timer (sec): <input type="number" id="error-timer-set" min="120" max="600" value="240"></label>
+        <label><input type="checkbox" id="sound-toggle" checked> Audio alerts</label>
+        <button id="save-settings">Save</button>
+        <button id="close-settings">Close</button>
+      </div>
+    </div>
+
+    <!-- Subjects Modal -->
+    <div id="subjects-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Subjects</h2>
+        <div id="subject-list"></div>
+        <input type="text" id="new-subject-name" placeholder="Add subject name...">
+        <input type="number" id="new-subject-goal" placeholder="Daily goal (min)" min="15" max="300" value="60">
+        <button id="add-subject-btn">Add Subject</button>
+        <button id="close-subjects">Close</button>
+      </div>
+    </div>
+
+    <footer>
+      <span>&copy; 2025 Your Study Coach — Made by Xavier</span>
+    </footer>
+  </div>
+
+  <audio id="timer-sound" src="https://cdn.pixabay.com/audio/2022/02/23/audio_115b5b2bb6.mp3"></audio>
+  <audio id="goal-sound" src="https://cdn.pixabay.com/audio/2022/03/15/audio_11330b0210.mp3"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
